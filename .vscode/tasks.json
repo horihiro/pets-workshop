@@ -4,7 +4,7 @@
     {
       "label": "Clean up Node dependencies",
       "type": "shell",
-      "command": "rm -rf node_modules package-lock.json && npm install",
+      "command": "rm -rf node_modules package-lock.json || echo && npm install",
       "options": {
         "cwd": "${workspaceFolder}/client"
       },
@@ -14,9 +14,9 @@
     {
       "label": "Clean up Python dependencies",
       "type": "shell",
-      "command": "rm -rf venv && python3 -m venv venv && source venv/bin/activate && pip install -r requirements.txt",
+      "command": "rm -rf venv || echo && python3 -m venv venv && source venv/bin/activate && pip install -r server/requirements.txt",
       "options": {
-        "cwd": "${workspaceFolder}/server"
+        "cwd": "${workspaceFolder}"
       },
       "problemMatcher": [],
       "detail": "Removes the Python virtual environment and recreates it with dependencies in the server folder."
