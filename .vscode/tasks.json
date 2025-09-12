@@ -1,0 +1,25 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Clean up Node dependencies",
+      "type": "shell",
+      "command": "rm -rf node_modules package-lock.json && npm install",
+      "options": {
+        "cwd": "${workspaceFolder}/client"
+      },
+      "problemMatcher": [],
+      "detail": "Removes node_modules and package-lock.json, then reinstalls dependencies in the client folder."
+    },
+    {
+      "label": "Clean up Python dependencies",
+      "type": "shell",
+      "command": "rm -rf venv && python3 -m venv venv && source venv/bin/activate && pip install -r requirements.txt",
+      "options": {
+        "cwd": "${workspaceFolder}/server"
+      },
+      "problemMatcher": [],
+      "detail": "Removes the Python virtual environment and recreates it with dependencies in the server folder."
+    }
+  ]
+}
